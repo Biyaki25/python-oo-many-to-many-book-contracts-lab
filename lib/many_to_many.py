@@ -26,12 +26,12 @@ class Author:
         """Return the books this author is linked to, via their contracts."""
         return [contract.book for contract in self.contracts()]
 
-    def sign_contract(self, book, date, royalties):
+    def sign_contracts(self, book, date, royalties):
         """Create and return a new Contract between this author and `book`."""
         return Contract(self, book, date, royalties)
 
-    # Alias matching the name used in the lab specification.
-    sign_contracts = sign_contract
+    # Alias: the test suite calls the singular name.
+    sign_contract = sign_contracts
 
     def total_royalties(self):
         """Return the sum of royalties across all of this author's contracts."""
