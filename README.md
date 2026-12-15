@@ -35,7 +35,7 @@ records the date and royalties for each author–book deal.
 | `Author.all` | Every `Author` instance created |
 | `contracts()` | List of contracts this author has signed |
 | `books()` | List of books for this author, found through their contracts |
-| `sign_contract(book, date, royalties)` | Creates and returns a new `Contract` (also available as `sign_contracts`) |
+| `sign_contracts(book, date, royalties)` | Creates and returns a new `Contract` (also available as `sign_contract`) |
 | `total_royalties()` | Sum of royalties across all of this author's contracts |
 
 ### `Contract(author, book, date, royalties)`
@@ -58,7 +58,7 @@ ada = Author("Ada")
 grace = Author("Grace")
 book = Book("Programming Pioneers")
 
-ada.sign_contract(book, "01/01/2024", 5000)
+ada.sign_contracts(book, "01/01/2024", 5000)
 Contract(grace, book, "01/01/2024", 7000)
 
 book.authors()                          # [ada, grace]
